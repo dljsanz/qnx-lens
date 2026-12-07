@@ -1,0 +1,26 @@
+{
+  "name": "qnx-lens-host",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:mock": "QNX_LENS_MODE=mock npm run dev -w @qnx-lens/bridge",
+    "dev:live": "QNX_LENS_MODE=live npm run dev -w @qnx-lens/bridge",
+    "dev:replay": "QNX_LENS_MODE=replay npm run dev -w @qnx-lens/bridge",
+    "dev:web": "npm run dev -w @qnx-lens/web",
+    "mcp": "npm run start -w @qnx-lens/mcp",
+    "build": "npm run build -w @qnx-lens/shared && npm run build -w @qnx-lens/mock-target && npm run build -w @qnx-lens/bridge && npm run build -w @qnx-lens/mcp && npm run build -w @qnx-lens/web",
+    "test": "npm run test -w @qnx-lens/bridge && npm run test -w @qnx-lens/mcp",
+    "demo:replay": "npm run build && QNX_LENS_MODE=replay node packages/bridge/dist/index.js",
+    "cli": "node packages/bridge/dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

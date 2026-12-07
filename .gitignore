@@ -1,0 +1,38 @@
+# Dependencies & build caches
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# QNX proprietary artifacts / disk images / licenses (NEVER commit!)
+*.img
+*.qcow2
+*.raw
+*.vmdk
+*.ifs
+*.iso
+*.kev
+qnx800/
+qnxsdp*
+*.lic
+*license*.txt
+*.key
+*.pem
+
+# Compiled C binaries & objects
+target/build/
+*.o
+*.d
+target/tests/test_json_buf
+
+# OS & editor junk
+.DS_Store
+*.swp
+*.log
+/tmp/

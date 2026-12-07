@@ -1,0 +1,26 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-07T14:17:26-05:00",
+  "id": "qnx8-live-microkernel-debugging",
+  "duration": 40,
+  "title": "Live QNX OS 8.0 Microkernel Debugging: IPC, Priority Inheritance, APS \u0026 AI MCP",
+  "authors": "QNX-Lens Team",
+  "summary": "Boot QNX OS 8.0 on Apple Silicon macOS or Linux with QEMU 10+, build thread-safe Resource Managers, probe live IPC and priority inheritance via /proc devctl, catch deadlocks, and connect AI agents via MCP.",
+  "source": "qnx8-live-microkernel-debugging.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "developertooling",
+    "microkernel\u0026rtos"
+  ],
+  "tags": [
+    "intermediate"
+  ],
+  "feedback": "https://github.com/qnx/codelabs/issues",
+  "url": "qnx8-live-microkernel-debugging"
+}

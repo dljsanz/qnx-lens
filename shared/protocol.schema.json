@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qnx-lens.dev/schemas/protocol.v1.json",
+  "title": "QNX-Lens Wire Protocol v1 (TCP NDJSON)",
+  "description": "Bidirectional newline-delimited JSON protocol between QNX 8.0 qnx-lens-agent (port 9876) and host collector-bridge.",
+  "oneOf": [
+    { "$ref": "#/$defs/SnapshotMessage" },
+    { "$ref": "#/$defs/TraceSummaryMessage" },
+    { "$ref": "#/$defs/CommandAckMessage" },
+    { "$ref": "#/$defs/HostCommandMessage" }
+  ],
+  "$defs": {
+    "ThreadState": {
+      "type": "string",
+      "enum": [
+        "DEAD", "RUNNING", "READY", "STOPPED",
+        "SEND", "RECEIVE", "REPLY",
+        "STACK", "WAITTHREAD", "WAITPAGE",
+        "SIGSUSPEND", "SIGWAITINFO", "NANOSLEEP",
+        "MUTEX", "CONDVAR", "JOIN", "INTR", "SEM",
+        "WAITCTX", "NET_SEND", "NET_REPLY", "UNKNOWN"
+      ]
+    },
+    "BlockedTarget": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["none", "connect", "channel", "sync", "join"] },
+        "pid": { "type": "integer", "minimum": 0 },
+        "tid": { "type": "integer", "minimum": 0 },
+        "chid": { "type": "integer", "minimum": 0 },
+        "coid": { "type": "integer" },
+        "scoid": { "type": "integer" },
+        "sync_id": { "type": "string" }
+      }
+    },
+    "ThreadInfo": {
+      "type": "object",
+      "required": ["tid", "state", "priority", "real_priority", "last_cpu", "sutime_ns", "blocked"],
+      "properties": {
+        "tid": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string" },
+        "state": { "$ref": "#/$defs/ThreadState" },
+        "policy": { "type": "string", "enum": ["FIFO", "RR", "OTHER", "SPORADIC", "UNKNOWN"] },
+        "priority": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "real_priority": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "last_cpu": { "type": "integer", "minimum": 0 },
+        "sutime_ns": { "type": "integer", "minimum": 0 },
+        "blocked": { "$ref": "#/$defs/BlockedTarget" }
+      }
+    },
+    "ChannelInfo": {
+      "type": "object",
+      "required": ["chid", "flags"],
+      "properties": {
+        "chid": { "type": "integer", "minimum": 0 },
+        "flags": { "type": "integer" },
+        "send_queue": { "type": "integer", "minimum": 0 },
+        "receive_queue": { "type": "integer", "minimum": 0 },
+        "reply_queue": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ProcessInfo": {
+      "type": "object",
+      "required": ["pid", "ppid", "name", "channels", "threads"],
+      "properties": {
+        "pid": { "type": "integer", "minimum": 1 },
+        "ppid": { "type": "integer", "minimum": 0 },
+        "uid": { "type": "integer", "minimum": 0 },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["kernel", "safety", "resmgr", "compute", "noncritical", "system"] },
+        "resmgr_path": { "type": "string" },
+        "aps_partition_id": { "type": "integer", "minimum": 0 },
+        "channels": { "type": "array", "items": { "$ref": "#/$defs/ChannelInfo" } },
+        "threads": { "type": "array", "items": { "$ref": "#/$defs/ThreadInfo" } }
+      }
+    },
+    "ApsPartition": {
+      "type": "object",
+      "required": ["id", "name", "budget_pct", "usage_pct", "critical_used_ns", "bankruptcies"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 0 },
+        "name": { "type": "string" },
+        "parent_id": { "type": "integer" },
+        "budget_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "usage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "critical_budget_ns": { "type": "integer", "minimum": 0 },
+        "critical_used_ns": { "type": "integer", "minimum": 0 },
+        "bankruptcies": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "RigMetrics": {
+      "type": "object",
+      "required": ["active_fault", "brake_loop_hz", "brake_last_latency_us", "brake_p99_us", "deadline_misses"],
+      "properties": {
+        "active_fault": { "type": "string", "enum": ["none", "stall_reply", "ipc_deadlock", "prio_inversion", "cpu_hog"] },
+        "brake_loop_hz": { "type": "number" },
+        "brake_last_latency_us": { "type": "number", "minimum": 0 },
+        "brake_p50_us": { "type": "number", "minimum": 0 },
+        "brake_p99_us": { "type": "number", "minimum": 0 },
+        "deadline_misses": { "type": "integer", "minimum": 0 },
+        "lidar_frames_total": { "type": "integer", "minimum": 0 },
+        "resmgr_device": { "type": "string" }
+      }
+    },
+    "HostInfo": {
+      "type": "object",
+      "required": ["arch", "qnx_ver", "cpus", "aps_enabled", "procfs_scope", "source_mode"],
+      "properties": {
+        "arch": { "type": "string" },
+        "qnx_ver": { "type": "string" },
+        "kernel": { "type": "string" },
+        "cpus": { "type": "integer", "minimum": 1 },
+        "aps_enabled": { "type": "boolean" },
+        "procfs_scope": { "type": "string", "enum": ["full", "self_only"] },
+        "source_mode": { "type": "string", "enum": ["live_qnx", "replay", "mock"] },
+        "resmgr_path": { "type": "string" }
+      }
+    },
+    "SnapshotMessage": {
+      "type": "object",
+      "required": ["v", "type", "seq", "ts_ns", "host", "processes", "aps", "rig_metrics"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "snapshot" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "ts_ns": { "type": "integer", "minimum": 0 },
+        "host": { "$ref": "#/$defs/HostInfo" },
+        "processes": { "type": "array", "items": { "$ref": "#/$defs/ProcessInfo" } },
+        "aps": { "type": "array", "items": { "$ref": "#/$defs/ApsPartition" } },
+        "rig_metrics": { "$ref": "#/$defs/RigMetrics" }
+      }
+    },
+    "TraceSummaryMessage": {
+      "type": "object",
+      "required": ["v", "type", "id", "ts_ns", "duration_ms", "total_events", "context_switches", "ipc_calls", "ipc_latency_us"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "trace_summary" },
+        "id": { "type": "string" },
+        "ts_ns": { "type": "integer" },
+        "duration_ms": { "type": "integer" },
+        "total_events": { "type": "integer" },
+        "context_switches": { "type": "integer" },
+        "ipc_calls": {
+          "type": "object",
+          "properties": {
+            "msg_sendv": { "type": "integer" },
+            "msg_receivev": { "type": "integer" },
+            "msg_replyv": { "type": "integer" },
+            "pulses": { "type": "integer" }
+          }
+        },
+        "ipc_latency_us": {
+          "type": "object",
+          "properties": {
+            "p50": { "type": "number" },
+            "p95": { "type": "number" },
+            "p99": { "type": "number" },
+            "max": { "type": "number" }
+          }
+        },
+        "top_talkers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "count": { "type": "integer" },
+              "avg_us": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "CommandAckMessage": {
+      "type": "object",
+      "required": ["v", "type", "id", "ok"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "ack" },
+        "id": { "type": "string" },
+        "ok": { "type": "boolean" },
+        "message": { "type": "string" }
+      }
+    },
+    "HostCommandMessage": {
+      "type": "object",
+      "required": ["v", "cmd", "id"],
+      "properties": {
+        "v": { "const": 1 },
+        "cmd": { "type": "string", "enum": ["inject_fault", "clear_fault", "capture_trace", "set_interval", "ping"] },
+        "id": { "type": "string" },
+        "scenario": { "type": "string", "enum": ["none", "stall_reply", "ipc_deadlock", "prio_inversion", "cpu_hog"] },
+        "duration_ms": { "type": "integer", "minimum": 100, "maximum": 5000 },
+        "interval_ms": { "type": "integer", "minimum": 100, "maximum": 2000 },
+        "params": { "type": "object" }
+      }
+    }
+  }
+}

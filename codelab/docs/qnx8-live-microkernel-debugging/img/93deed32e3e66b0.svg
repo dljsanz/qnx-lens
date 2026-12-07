@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" width="1160" height="620" role="img" aria-label="QNX-Lens End-to-End Microkernel Observability Architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1017"/>
+      <stop offset="100%" stop-color="#111927"/>
+    </linearGradient>
+    <linearGradient id="targetHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="100%" stop-color="#163a5c"/>
+    </linearGradient>
+    <linearGradient id="hostHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14293d"/>
+      <stop offset="100%" stop-color="#1c3554"/>
+    </linearGradient>
+    <linearGradient id="cyanAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .title { font-size: 19px; font-weight: 700; fill: #f8fafc; letter-spacing: 0.3px; }
+    .subtitle { font-size: 12px; fill: #94a3b8; }
+    .box-hdr { font-size: 13px; font-weight: 700; fill: #f1f5f9; letter-spacing: 0.4px; }
+    .box-sub { font-size: 11px; fill: #94a3b8; }
+    .sec-hdr { font-size: 12px; font-weight: 700; fill: #38bdf8; letter-spacing: 0.4px; }
+    .node-title { font-size: 12px; font-weight: 700; fill: #f8fafc; }
+    .node-meta { font-size: 10.5px; fill: #cbd5e1; }
+    .pill-txt { font-size: 10px; font-weight: 700; }
+    .wire-lbl { font-size: 10.5px; font-weight: 600; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1160" height="620" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="1160" height="620" rx="14" fill="url(#grid)"/>
+
+  <!-- Top Banner -->
+  <text x="28" y="36" class="sans title">QNX-Lens Architecture — Live QNX OS 8.0 Microkernel Observability &amp; AI Runtime MCP</text>
+  <text x="28" y="55" class="sans subtitle">Zero Eclipse dependencies · Native /proc devctl &amp; Resource Managers on Target · Real-Time Wait-For DAG, Web Cockpit &amp; 8 MCP Tools on Host</text>
+  <rect x="975" y="18" width="157" height="28" rx="6" fill="#0f2942" stroke="#38bdf8" stroke-width="1"/>
+  <text x="1053" y="36" text-anchor="middle" class="mono pill-txt" fill="#38bdf8">TCP NDJSON v1</text>
+
+  <!-- ==================== LEFT CONTAINER: QNX 8.0 TARGET ==================== -->
+  <rect x="24" y="76" width="468" height="520" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <rect x="24" y="76" width="468" height="44" rx="10" fill="url(#targetHeader)"/>
+  <rect x="24" y="108" width="468" height="12" fill="url(#targetHeader)"/>
+  <text x="40" y="96" class="sans box-hdr">QNX OS 8.0 TARGET (QEMU aarch64 / x86_64 or Raspberry Pi 5)</text>
+  <text x="40" y="113" class="mono box-sub">procnto-smp-instr  |  io-sock (-lsocket)  |  --secure-procfs</text>
+
+  <!-- Sub-panel A: Mixed-Criticality Demo Rig -->
+  <rect x="40" y="134" width="436" height="196" rx="8" fill="#111c30" stroke="#1e3a5f" stroke-width="1.2"/>
+  <text x="54" y="155" class="sans sec-hdr">MIXED-CRITICALITY DEMO RIG (4 QNX PROCESSES)</text>
+
+  <!-- brake_ctrl -->
+  <rect x="54" y="168" width="174" height="58" rx="6" fill="#0d2622" stroke="#10b981" stroke-width="1.3"/>
+  <text x="64" y="187" class="mono node-title">brake_ctrl</text>
+  <text x="64" y="203" class="mono node-meta" fill="#6ee7b7">SCHED_FIFO · Prio 50</text>
+  <text x="64" y="217" class="sans node-meta">50 Hz Safety Loop (20 ms)</text>
+
+  <!-- lidar_resmgr -->
+  <rect x="284" y="168" width="178" height="68" rx="6" fill="#10253f" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="294" y="187" class="mono node-title">lidar_resmgr</text>
+  <text x="294" y="203" class="mono node-meta" fill="#7dd3fc">/dev/lidar · Base Prio 15</text>
+  <rect x="294" y="210" width="128" height="18" rx="4" fill="#083344" stroke="#06b6d4" stroke-width="0.9"/>
+  <text x="358" y="222" text-anchor="middle" class="mono pill-txt" fill="#22d3ee">15 -&gt; 50 PI Boost</text>
+
+  <!-- planner_node -->
+  <rect x="54" y="252" width="174" height="62" rx="6" fill="#1e1b3a" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="64" y="271" class="mono node-title">planner_node</text>
+  <text x="64" y="287" class="mono node-meta" fill="#c7d2fe">/dev/planner · Prio 30</text>
+  <text x="64" y="302" class="sans node-meta">10 Hz + Deadlock Partner</text>
+
+  <!-- infotainment_hog -->
+  <rect x="284" y="256" width="178" height="58" rx="6" fill="#2b1e10" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="294" y="275" class="mono node-title">infotainment_hog</text>
+  <text x="294" y="291" class="mono node-meta" fill="#fcd34d">Idle Prio 12 / Hog Prio 25</text>
+  <text x="294" y="305" class="sans node-meta">CPU Contention &amp; APS Test</text>
+
+  <!-- IPC arrows inside Demo Rig -->
+  <line x1="228" y1="196" x2="281" y2="196" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+  <text x="255" y="189" text-anchor="middle" class="mono" font-size="9.5" fill="#7dd3fc">MsgSend</text>
+  <line x1="228" y1="266" x2="282" y2="224" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowCyan)" marker-start="url(#arrowViolet)"/>
+  <text x="266" y="251" text-anchor="middle" class="mono" font-size="9" fill="#c4b5fd">cycle</text>
+
+  <!-- Sub-panel B: qnx-lens-agent -->
+  <rect x="40" y="346" width="436" height="234" rx="8" fill="#111c30" stroke="#06b6d4" stroke-width="1.3"/>
+  <text x="54" y="368" class="sans sec-hdr">qnx-lens-agent (PURE ANSI C11 · RUNS AS ROOT)</text>
+
+  <!-- 4 agent capability pills -->
+  <rect x="54" y="380" width="198" height="62" rx="6" fill="#0b1526" stroke="#334155" stroke-width="1"/>
+  <text x="64" y="398" class="mono node-title" fill="#38bdf8">1. procfs_probe.c</text>
+  <text x="64" y="414" class="mono node-meta">/proc/&lt;pid&gt;/as devctl()</text>
+  <text x="64" y="429" class="mono node-meta" fill="#94a3b8">INFO · TIDSTATUS · CHANNELS</text>
+
+  <rect x="264" y="380" width="198" height="62" rx="6" fill="#0b1526" stroke="#334155" stroke-width="1"/>
+  <text x="274" y="398" class="mono node-title" fill="#10b981">2. aps_probe.c</text>
+  <text x="274" y="414" class="mono node-meta">SchedCtl(SCHED_APS_*)</text>
+  <text x="274" y="429" class="mono node-meta" fill="#94a3b8">ENOSYS -&gt; POSIX RT Fallback</text>
+
+  <rect x="54" y="454" width="198" height="62" rx="6" fill="#0b1526" stroke="#334155" stroke-width="1"/>
+  <text x="64" y="472" class="mono node-title" fill="#f59e0b">3. resmgr_ctrl.c</text>
+  <text x="64" y="488" class="mono node-meta">resmgr_attach("/dev/qnxlens")</text>
+  <text x="64" y="503" class="mono node-meta" fill="#94a3b8">SHM Fault Control &amp; Metrics</text>
+
+  <rect x="264" y="454" width="198" height="62" rx="6" fill="#0b1526" stroke="#334155" stroke-width="1"/>
+  <text x="274" y="472" class="mono node-title" fill="#a78bfa">4. trace_burst.c</text>
+  <text x="274" y="488" class="mono node-meta">tracelogger -n 1 -s 1</text>
+  <text x="274" y="503" class="mono node-meta" fill="#94a3b8">traceprinter IPC/Ctx Stats</text>
+
+  <!-- tcp_server bar -->
+  <rect x="54" y="528" width="408" height="38" rx="6" fill="#082f49" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="258" y="546" text-anchor="middle" class="mono node-title" fill="#e0f2fe">5. tcp_server.c — io-sock Non-Blocking TCP NDJSON (:9876)</text>
+  <text x="258" y="560" text-anchor="middle" class="mono" font-size="10" fill="#7dd3fc">200 ms telemetry snapshots + inbound fault / trace commands</text>
+
+  <!-- Internal agent <-> rig arrow -->
+  <line x1="150" y1="346" x2="150" y2="333" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrowEmerald)"/>
+  <line x1="360" y1="330" x2="360" y2="343" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
+
+  <!-- ==================== CENTER LINK: QEMU PORT FORWARD ==================== -->
+  <line x1="492" y1="245" x2="626" y2="245" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="628" y1="286" x2="495" y2="286" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowAmber)"/>
+
+  <rect x="502" y="198" width="118" height="38" rx="6" fill="#082f49" stroke="#0284c7" stroke-width="1"/>
+  <text x="561" y="214" text-anchor="middle" class="mono wire-lbl" fill="#7dd3fc">Snapshots</text>
+  <text x="561" y="229" text-anchor="middle" class="mono" font-size="9.5" fill="#bae6fd">200ms NDJSON</text>
+
+  <rect x="502" y="296" width="118" height="38" rx="6" fill="#2b1e10" stroke="#d97706" stroke-width="1"/>
+  <text x="561" y="312" text-anchor="middle" class="mono wire-lbl" fill="#fcd34d">Commands</text>
+  <text x="561" y="327" text-anchor="middle" class="mono" font-size="9.5" fill="#fde68a">fault / trace</text>
+
+  <rect x="500" y="356" width="122" height="62" rx="6" fill="#111827" stroke="#334155" stroke-width="1"/>
+  <text x="561" y="374" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#cbd5e1">QEMU hostfwd</text>
+  <text x="561" y="391" text-anchor="middle" class="mono" font-size="10" fill="#38bdf8">127.0.0.1:9876</text>
+  <text x="561" y="407" text-anchor="middle" class="mono" font-size="9.5" fill="#94a3b8">SSH :2222 | qconn :8000</text>
+
+  <!-- ==================== RIGHT CONTAINER: HOST MACHINE ==================== -->
+  <rect x="630" y="76" width="506" height="520" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <rect x="630" y="76" width="506" height="44" rx="10" fill="url(#hostHeader)"/>
+  <rect x="630" y="108" width="506" height="12" fill="url(#hostHeader)"/>
+  <text x="646" y="96" class="sans box-hdr">HOST WORKSTATION (macOS Apple Silicon / Linux / Windows)</text>
+  <text x="646" y="113" class="mono box-sub">Node.js + TypeScript Monorepo  |  Zero Eclipse IDE Required</text>
+
+  <!-- Bridge Box -->
+  <rect x="646" y="136" width="474" height="210" rx="8" fill="#111c30" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="660" y="158" class="sans sec-hdr">@qnx-lens/bridge — COLLECTOR, GRAPH &amp; AI ENGINE (:4173)</text>
+
+  <!-- 3 Adapters -->
+  <rect x="660" y="170" width="446" height="36" rx="6" fill="#0b1526" stroke="#334155" stroke-width="1"/>
+  <text x="672" y="192" class="sans node-title" fill="#e2e8f0">Target Adapters:</text>
+  <rect x="782" y="177" width="96" height="22" rx="4" fill="#083344" stroke="#06b6d4" stroke-width="0.9"/>
+  <text x="830" y="192" text-anchor="middle" class="mono pill-txt" fill="#22d3ee">TcpQnx (live)</text>
+  <rect x="888" y="177" width="106" height="22" rx="4" fill="#1e293b" stroke="#10b981" stroke-width="0.9"/>
+  <text x="941" y="192" text-anchor="middle" class="mono pill-txt" fill="#34d399">Replay (.ndjson)</text>
+  <rect x="1004" y="177" width="92" height="22" rx="4" fill="#1e1b3a" stroke="#818cf8" stroke-width="0.9"/>
+  <text x="1050" y="192" text-anchor="middle" class="mono pill-txt" fill="#a5b4fc">MockTarget</text>
+
+  <!-- Analysis Engines -->
+  <rect x="660" y="216" width="218" height="72" rx="6" fill="#0b1526" stroke="#334155" stroke-width="1"/>
+  <text x="670" y="234" class="mono node-title" fill="#38bdf8">Graph &amp; Anomaly Engine</text>
+  <text x="670" y="250" class="sans node-meta">• Wait-For DAG (SEND / REPLY)</text>
+  <text x="670" y="264" class="sans node-meta">• Tarjan SCC Deadlock Cycles</text>
+  <text x="670" y="278" class="sans node-meta">• PI Delta &amp; Inversion Detection</text>
+
+  <rect x="888" y="216" width="218" height="72" rx="6" fill="#0b1526" stroke="#334155" stroke-width="1"/>
+  <text x="898" y="234" class="mono node-title" fill="#a78bfa">Hybrid AI &amp; Recorder</text>
+  <text x="898" y="250" class="sans node-meta">• Zero-Key Deterministic Rules</text>
+  <text x="898" y="264" class="sans node-meta">• Optional BYO Gemini / OpenAI</text>
+  <text x="898" y="278" class="sans node-meta">• .qnxlens.ndjson Recorder</text>
+
+  <!-- REST + WS strip -->
+  <rect x="660" y="298" width="446" height="34" rx="6" fill="#0f2942" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="883" y="319" text-anchor="middle" class="mono node-title" fill="#bae6fd">REST /api/* (state, fault, trace, diagnose, aps)   +   WebSocket /ws</text>
+
+  <!-- Arrows from Bridge to Web & MCP -->
+  <line x1="762" y1="346" x2="762" y2="390" stroke="#10b981" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+  <text x="772" y="373" class="mono" font-size="10" fill="#6ee7b7">WS /ws + REST</text>
+
+  <line x1="1002" y1="346" x2="1002" y2="390" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrowViolet)"/>
+  <text x="1012" y="373" class="mono" font-size="10" fill="#c4b5fd">HTTP /api/*</text>
+
+  <!-- Web Console Box -->
+  <rect x="646" y="394" width="232" height="186" rx="8" fill="#111c30" stroke="#10b981" stroke-width="1.3"/>
+  <text x="660" y="416" class="sans sec-hdr" fill="#34d399">@qnx-lens/web (COCKPIT)</text>
+  <text x="660" y="434" class="mono box-sub">React 18 + Vite + Custom SVG</text>
+  <text x="660" y="458" class="sans node-meta">• Live IPC Topology Graph</text>
+  <text x="660" y="478" class="sans node-meta">• Glowing 15-&gt;50 PI Badges</text>
+  <text x="660" y="498" class="sans node-meta">• 50Hz Jitter &amp; APS Budget Bars</text>
+  <text x="660" y="518" class="sans node-meta">• One-Click Chaos Fault Lab</text>
+  <text x="660" y="538" class="sans node-meta">• Thread Matrix &amp; Trace Burst</text>
+  <text x="660" y="558" class="sans node-meta">• Embedded AI Copilot Drawer</text>
+
+  <!-- MCP Server Box -->
+  <rect x="890" y="394" width="230" height="186" rx="8" fill="#111c30" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="904" y="416" class="sans sec-hdr" fill="#c4b5fd">@qnx-lens/mcp (AI AGENTS)</text>
+  <text x="904" y="434" class="mono box-sub">MCP SDK · stdio JSON-RPC</text>
+  <text x="904" y="458" class="mono node-meta" fill="#ddd6fe">• qnx_get_system_overview</text>
+  <text x="904" y="476" class="mono node-meta" fill="#ddd6fe">• qnx_get_ipc_graph</text>
+  <text x="904" y="494" class="mono node-meta" fill="#ddd6fe">• qnx_detect_anomalies</text>
+  <text x="904" y="512" class="mono node-meta" fill="#ddd6fe">• qnx_inspect_aps_and_rt</text>
+  <text x="904" y="530" class="mono node-meta" fill="#ddd6fe">• qnx_capture_trace_burst</text>
+  <text x="904" y="548" class="mono node-meta" fill="#ddd6fe">• qnx_run_chaos_experiment</text>
+  <text x="904" y="566" class="mono node-meta" fill="#ddd6fe">• qnx_clear_fault_and_verify</text>
+</svg>

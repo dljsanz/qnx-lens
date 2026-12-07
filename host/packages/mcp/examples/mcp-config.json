@@ -1,0 +1,60 @@
+{
+  "$comment": "Ready-to-paste MCP client configuration snippets for QNX-Lens. Replace /ABSOLUTE/PATH/TO/qnx-lens with your local repo path and ensure the Host Bridge is running (npm run dev:mock | dev:live | demo:replay).",
+  "claudeDesktop": {
+    "_targetFile": "~/Library/Application Support/Claude/claude_desktop_config.json (macOS) or %APPDATA%\\Claude\\claude_desktop_config.json (Windows)",
+    "mcpServers": {
+      "qnx-lens": {
+        "command": "node",
+        "args": [
+          "/ABSOLUTE/PATH/TO/qnx-lens/host/packages/mcp/dist/index.js"
+        ],
+        "env": {
+          "QNX_LENS_BRIDGE_URL": "http://127.0.0.1:4173"
+        }
+      }
+    }
+  },
+  "claudeCode": {
+    "_targetFile": ".mcp.json (project root) or run: claude mcp add qnx-lens -e QNX_LENS_BRIDGE_URL=http://127.0.0.1:4173 -- node /ABSOLUTE/PATH/TO/qnx-lens/host/packages/mcp/dist/index.js",
+    "mcpServers": {
+      "qnx-lens": {
+        "type": "stdio",
+        "command": "node",
+        "args": [
+          "/ABSOLUTE/PATH/TO/qnx-lens/host/packages/mcp/dist/index.js"
+        ],
+        "env": {
+          "QNX_LENS_BRIDGE_URL": "http://127.0.0.1:4173"
+        }
+      }
+    }
+  },
+  "cursor": {
+    "_targetFile": ".cursor/mcp.json (workspace) or ~/.cursor/mcp.json (global)",
+    "mcpServers": {
+      "qnx-lens": {
+        "command": "node",
+        "args": [
+          "/ABSOLUTE/PATH/TO/qnx-lens/host/packages/mcp/dist/index.js"
+        ],
+        "env": {
+          "QNX_LENS_BRIDGE_URL": "http://127.0.0.1:4173"
+        }
+      }
+    }
+  },
+  "geminiCli": {
+    "_targetFile": "~/.gemini/settings.json",
+    "mcpServers": {
+      "qnx-lens": {
+        "command": "node",
+        "args": [
+          "/ABSOLUTE/PATH/TO/qnx-lens/host/packages/mcp/dist/index.js"
+        ],
+        "env": {
+          "QNX_LENS_BRIDGE_URL": "http://127.0.0.1:4173"
+        }
+      }
+    }
+  }
+}
