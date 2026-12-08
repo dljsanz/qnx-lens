@@ -242,13 +242,16 @@ QNX-Lens includes a complete, hands-on tutorial following the official [`github.
 │   └── recordings/                 # 3 real live QNX OS 8.0.0 QEMU .qnxlens.ndjson captures
 ├── codelab/                        # Official qnx/codelabs claat Markdown, SVGs, v2.0 live PNGs & docs/
 ├── infra/                          # run_qemu.sh, deploy_to_qnx.sh, slim qcc Dockerfile, APS IFS guide
-└── scripts/                        # smoke_e2e.sh + check_compliance.sh (license/secret hygiene)
+├── EMERGENCY_CONTINGENCY_PLAN.md   # Full-stack failover, target recovery, CLI/MCP & submission playbook
+└── scripts/                        # smoke_e2e.sh, verify_contingency.sh, check_compliance.sh
 ```
 
 Verified passing across all suites:
 - **`./scripts/smoke_e2e.sh`**: **6/6 stages PASS** (C11 host tests, 5-workspace TS build, Vitest, live Bridge + Web + Replay + MCP stdio E2E, `claat` Codelab export, compliance check).
+- **`./scripts/verify_contingency.sh`**: **PASS** (offline QNX 8.0 recordings, CLI `doctor` exit codes `0` & `2`, offline Perfetto export JSON integrity, compliance, and optional `--check-public-links` HTTP 200 verification).
 - **Vitest**: **49/49 PASS** (`@qnx-lens/bridge` **30/30** including `git apply --check` on every generated diff; `@qnx-lens/mcp` **19/19**).
 - **QNX SDP 8.0 `qcc` dual-arch cross-compile**: **`x86_64` & `aarch64le` 0 errors / 0 warnings**.
+- **Emergency Failover & Recovery Playbook**: See [`EMERGENCY_CONTINGENCY_PLAN.md`](EMERGENCY_CONTINGENCY_PLAN.md) for 10 full-stack contingency scenarios (zero-QEMU replay/mock fallbacks, TCP auto-reconnect, `--secure-procfs` & APS/traceprinter degradation, deadlock unwind, offline deterministic Copilot fallback, port collision handling, and public deliverable verification).
 
 ## License
 
